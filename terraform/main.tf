@@ -98,7 +98,7 @@ data "aws_ami" "ubuntu" {
 # Server 1: Jenkins Master
 resource "aws_instance" "jenkins_server" {
   ami             = data.aws_ami.ubuntu.id
-  instance_type   = "t2.medium"  # Jenkins needs RAM (Micro might crash)
+  instance_type   = "t2.micro"
   key_name        = "easycase-key"
   security_groups = [aws_security_group.jenkins_sg.name]
 

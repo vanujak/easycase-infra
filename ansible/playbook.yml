@@ -4,6 +4,15 @@
   hosts: jenkins
   become: true
   tasks:
+    - name: Setup Swap Memory (Prevent Crash on Micro)
+      shell: |
+        fallocate -l 2G /swapfile
+        chmod 600 /swapfile
+        mkswap /swapfile
+        swapon /swapfile
+        echo '/swapfile none swap sw 0 0' >> /etc/fstab
+      args:
+        creates: /swapfile
     - name: Install Java (Required for Jenkins)
       apt:
         name: openjdk-17-jre
